@@ -1,0 +1,53 @@
+{
+  "rules": [
+    {
+      "name": "notfound",
+      "match": { "local_part": "notfound" },
+      "phase": "rcpt",
+      "response": {
+        "code": 550,
+        "enhanced_code": "5.1.1",
+        "message": "{addr}: User unknown"
+      }
+    },
+    {
+      "name": "overquota",
+      "match": { "local_part": "overquota" },
+      "phase": "rcpt",
+      "response": {
+        "code": 552,
+        "enhanced_code": "5.2.2",
+        "message": "The recipient's inbox is out of storage space"
+      }
+    },
+    {
+      "name": "toolarge",
+      "match": { "local_part": "toolarge" },
+      "phase": "data",
+      "response": {
+        "code": 552,
+        "enhanced_code": "5.3.4",
+        "message": "Message too big"
+      }
+    },
+    {
+      "name": "tempfail",
+      "match": { "local_part": "tempfail" },
+      "phase": "rcpt",
+      "response": {
+        "code": 421,
+        "enhanced_code": "4.7.0",
+        "message": "Temporarily deferred, try later"
+      }
+    }
+  ],
+  "fallback": {
+    "name": "success",
+    "phase": "rcpt",
+    "response": {
+      "code": 250,
+      "enhanced_code": "2.0.0",
+      "message": "Ok"
+    }
+  }
+}

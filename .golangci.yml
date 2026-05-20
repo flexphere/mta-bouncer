@@ -1,0 +1,22 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - misspell
+    - gosec
+
+  settings:
+    gosec:
+      excludes:
+        # G404: math/rand use — we only use crypto/rand.
+        # G402: TLS MinVersion — handled via --tls-min-version flag.
+        - G402

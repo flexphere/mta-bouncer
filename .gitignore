@@ -1,0 +1,6 @@
+/mta-bouncer
+/dist/
+*.test
+*.out
+.idea/
+.vscode/
